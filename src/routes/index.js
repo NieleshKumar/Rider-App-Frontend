@@ -83,7 +83,7 @@ function MyTabs() {
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={({ route }) => tabIcon(route)}
-      tabBarOptions={tabOptions()}>
+      tabBarOptions={tabOptions}>
       {/* <Tab.Screen
         name="Testing"
         component={TestingAuthentication}
@@ -92,27 +92,27 @@ function MyTabs() {
       <Tab.Screen
         name="Home"
         component={NewOrders}
-        options={{ title: 'Home' }}
+        options={{ title: 'Home', headerShown: false }}
       />
       <Tab.Screen
         name="MyOrders"
         component={Orders}
-        options={{ title: 'My Orders' }}
+        options={{ title: 'My Orders', headerShown: false }}
       />
       <Tab.Screen
         name="Wallet"
         component={Wallet}
-        options={{ title: 'Wallet' }}
+        options={{ title: 'Wallet', headerShown: false }}
       />
       <Tab.Screen
         name="Chat"
         component={ChatList}
-        options={{ title: 'Chat' }}
+        options={{ title: 'Chat', headerShown: false }}
       />
       <Tab.Screen
         name="Profile"
         component={NoDrawer}
-        options={{ title: 'Profile' }}
+        options={{ title: 'Profile', headerShown: false }}
         listeners={({ }) => ({
           tabPress: e => {
             e.preventDefault()

@@ -128,7 +128,7 @@ const { locationPermission } = useLocationContext()
         return;
       }
   
-      let location = await getGeoLocation(); 
+      let location = await getLocation()
 
       
       // setLocation(location);

@@ -1,7 +1,8 @@
 import colors from '../../utilities/colors'
 import { Dimensions, Platform } from 'react-native'
 import { alignment } from '../../utilities/alignment'
-const { height } = Dimensions.get('window')
+import { scale } from '../../utilities/scaling'
+const { height } = Dimensions.get('screen')
 export default {
   flex: {
     flex: 1
@@ -16,7 +17,7 @@ export default {
   container: {
     width: '100%',
     alignSelf: 'center',
-    height: height * 1.2
+    // height: height * 1.2
   },
   image: {
     alignSelf: 'center',
@@ -85,7 +86,7 @@ export default {
     color: colors.white,
     alignSelf: 'center',
     borderRadius: 10,
-    marginTop: height * 0.15
+    marginTop: scale(20)
   },
   pt5: {
     paddingTop: 5

@@ -40,12 +40,11 @@ export default function Login() {
   const { locationPermission } = useLocationContext()
 
   const navigation = useNavigation()
-console.log({locationPermission})
   return (
     <SafeAreaView style={[styles.flex, styles.bgColor]}>
       {
         locationPermission ?
-      <ScrollView
+      <View
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ }}
         style={styles.container}>
@@ -58,9 +57,6 @@ console.log({locationPermission})
         <View style={styles.innerContainer}>
           <TextDefault bolder H2 center style={styles.signInText}>
             Sign in with your account
-          </TextDefault>
-          <TextDefault bolder H2 center style={styles.signInText}>
-            version : {DeviceInfo.getVersion()}
           </TextDefault>
           <TextInput
             style={[styles.textInput, usernameError && styles.errorInput]}
@@ -137,7 +133,7 @@ console.log({locationPermission})
             </TextDefault>
           </TouchableOpacity>
         </View>
-      </ScrollView> : 
+      </View> : 
       <LocationPermissions />
       }
     </SafeAreaView>
