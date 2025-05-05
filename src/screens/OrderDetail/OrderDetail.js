@@ -1,0 +1,196 @@
+import { ScrollView, View, Image, TouchableOpacity } from 'react-native'
+import React from 'react'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { Ionicons } from '@expo/vector-icons'
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps'
+import MapViewDirections from 'react-native-maps-directions'
+import styles from './styles'
+import colors from '../../utilities/colors'
+import Status from '../../components/OrderDetail/Status/Status'
+import Details from '../../components/OrderDetail/Details/Details'
+import { linkToMapsApp } from '../../utilities/links'
+import { MapStyles } from '../../utilities/mapStyles'
+import useOrderDetail from './useOrderDetail'
+import { scale } from '../../utilities/scaling'
+import TextDefault from '../../components/Text/TextDefault/TextDefault'
+import Styles from '../../components/Order/style'
+import images from '../../utilities/images'
+
+const OrderDetail = () => {
+  const {
+    locationPin,
+    restaurantAddressPin,
+    deliveryAddressPin,
+    GOOGLE_MAPS_KEY,
+    distance,
+    setDistance,
+    duration,
+    setDuration,
+    order,
+    route,
+    navigation,
+    orderID
+  } = useOrderDetail()
+
+  return (
+    <SafeAreaView>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+        <View style={styles.mapView}>
+          {locationPin && (
+            <MapView
+              style={styles.map}
+              showsUserLocation
+              zoomEnabled={true}
+              zoomControlEnabled={true}
+              rotateEnabled={false}
+              initialRegion={{
+                latitude: locationPin.location.latitude,
+                longitude: locationPin.location.longitude,
+                latitudeDelta: 0.0922,
+                longitudeDelta: 0.0421
+              }}
+              customMapStyle={MapStyles}
+              provider={PROVIDER_GOOGLE}>
+              {deliveryAddressPin && (
+                <Marker
+                  coordinate={deliveryAddressPin.location}
+                  title="Delivery Address"
+                  onPress={() => {
+                    linkToMapsApp(
+                      deliveryAddressPin.location,
+                      deliveryAddressPin.label
+                    )
+                  }}>
+                  <Image source={images.HomeIcon} style={{ height: 35, width: 32 }} />
+                </Marker>
+              )}
+              {restaurantAddressPin && (
+                <Marker
+                  coordinate={restaurantAddressPin.location}
+                  title="Restaurant"
+                  onPress={() => {
+                    linkToMapsApp(
+                      restaurantAddressPin.location,
+                      restaurantAddressPin.label
+                    )
+                  }}>
+                  <Image source={images.RestIcon} style={{ height: 35, width: 32 }} />
+                </Marker>
+              )}
+              {locationPin && (
+                <Marker
+                  coordinate={locationPin.location}
+                  title="Rider"
+                  onPress={() => {
+                    linkToMapsApp(locationPin.location, locationPin.label)
+                  }}>
+                  <Image source={images.RiderIcon} style={{ height: 35, width: 32 }} />
+                </Marker>
+              )}
+              {order?.orderStatus === 'ACCEPTED' ? (
+                <MapViewDirections
+                  origin={locationPin.location}
+                  destination={restaurantAddressPin.location}
+                  apikey={GOOGLE_MAPS_KEY}
+                  strokeWidth={4}
+                  strokeColor={colors.black}
+                  onReady={result => {
+                    setDistance(result.distance)
+                    setDuration(result.duration)
+                  }}
+                />
+              ) : order?.orderStatus === 'PICKED' ? (
+                <MapViewDirections
+                  origin={locationPin.location}
+                  destination={deliveryAddressPin.location}
+                  apikey={GOOGLE_MAPS_KEY}
+                  strokeWidth={4}
+                  strokeColor={colors.black}
+                  onReady={result => {
+                    setDistance(result.distance)
+                    setDuration(result.duration)
+                  }}
+                />
+              ) : (
+                <MapViewDirections
+                  origin={restaurantAddressPin.location}
+                  destination={deliveryAddressPin.location}
+                  apikey={GOOGLE_MAPS_KEY}
+                  strokeWidth={4}
+                  strokeColor={colors.black}
+                  onReady={result => {
+                    setDistance(result.distance)
+                    setDuration(result.duration)
+                  }}
+                />
+              )}
+            </MapView>
+          )}
+        </View>
+        <View style={styles.iconView}>
+          <Ionicons
+            onPress={() => navigation.goBack()}
+            name="chevron-back"
+            size={26}
+            color={colors.white}
+            style={styles.icon}
+          />
+        </View>
+        <View style={styles.status}>
+          <Status
+            orderData={route.params?.order}
+            itemId={orderID}
+            pickedAt={order?.pickedAt}
+            deliveredAt={order?.deliveredAt}
+            assignedAt={order?.assignedAt}
+          />
+        </View>
+        <View style={{
+          width: '100%',
+          height: '8%',
+          marginTop: scale(-10),
+          backgroundColor: colors.white,
+          borderTopRightRadius: scale(20),
+          borderTopLeftRadius: scale(20),
+          alignItems: 'center'
+        }}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate('ChatWithCustomer', {id: orderID})}
+            style={
+              [
+                Styles.row,
+                Styles.btn,
+                {
+                  paddingHorizontal: 10,
+                  backgroundColor: colors.fire,
+                  width: '80%'
+                }
+              ]
+            }>
+            <TextDefault
+              bolder
+              H5
+              textColor={colors.white}>
+              
+                  <TextDefault H3 bolder style={{ color: 'white' }}>
+                    Chat with Customer
+                  </TextDefault>
+            </TextDefault>
+          </TouchableOpacity>
+        </View>
+        <View>
+          <Details
+            orderData={route.params?.order}
+            itemId={orderID}
+            distance={distance}
+            duration={duration}
+            navigation={navigation}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  )
+}
+
+export default OrderDetail
