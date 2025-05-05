@@ -12,7 +12,8 @@
   "dependencies": {
     "react": "19.0.0",
     "react-native": "0.79.2",
-    "react-native-rename": "^3.2.16"
+    "react-native-rename": "^3.2.16",
+    "expo": "~53.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
