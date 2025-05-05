@@ -31,7 +31,7 @@ const styles = {
   },
   ordersContainer: {
     height: height,
-    marginBottom: Platform.OS === 'ios' ? height * 0.4 : height * 0.4,
+    marginBottom: height * 0.25,
     ...alignment.MTlarge
   },
   margin500: {
