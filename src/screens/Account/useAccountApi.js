@@ -24,7 +24,7 @@ export const useAccountApi = () => {
     const refreshWallet = () => {
         return new Promise((resolve, reject) => { 
             setLoading(true)
-            ApiClient.get(`/riderinfo/wallet/${userData?._id}`)
+            ApiClient.get(`/riderInfo/wallet/${userData?._id}`)
             .then(res => {
                 setLoading(false)
                 resolve(res?.data)
@@ -38,7 +38,7 @@ export const useAccountApi = () => {
     const getWalletHistory = ({skip=0,limit=walletHistoryLimit}) => {
         let riderId = userData?._id
         return new Promise((resolve, reject) => {
-          ApiClient.post(`riderinfo/walletHistory`,{
+          ApiClient.post(`riderInfo/walletHistory`,{
             riderId,
             skip,
             limit
