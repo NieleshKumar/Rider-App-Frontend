@@ -70,6 +70,7 @@ import ChatList from '../screens/ChatWithCustomer/ChatList'
 import TestingLocation from '../screens/Testing/TestingLocation'
 import { useAccountApi } from '../screens/Account/useAccountApi'
 import InfoWebView from '../components/CustomSnackBar/InfoWebView'
+import { updateBundle } from '../utilities/commonUtilities'
 
 
 const Stack = createStackNavigator()
@@ -366,7 +367,15 @@ function AppContainer() {
         await AsyncStorage.removeItem('alert')
       } else if (Object.keys(notificationRoutes).includes(incomingData?.data?.type)) {
         displayNotification(message)
-      } else {
+      } else if (incomingData?.type === 'bundleUpdate') {
+        let data = incomingData
+        let bundelUrl = data?.data?.bundleUrl
+        let version = data?.data?.version
+        if (bundelUrl && version) {
+          updateBundle(bundelUrl, version)
+        }
+      }
+      else {
 
         onDisplayNotification(message)
       }

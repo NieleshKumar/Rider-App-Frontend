@@ -4,6 +4,9 @@ import { BASE_URL } from "./ApiConstants"
 import { GET_CHAT_URL } from "./constants"
 import { ToastAndroid } from "react-native"
 import Toast from 'react-native-toast-message'
+import hotUpdate from 'react-native-ota-hot-update';
+import ReactNativeBlobUtil from 'react-native-blob-util';
+import RNFS from 'react-native-fs';
 
 export const getToken = async (oldData,callback) => {
     const deviceId = await messaging().getToken()
@@ -94,4 +97,22 @@ export const getToken = async (oldData,callback) => {
       }
     })
     return orderNumber
+  }
+
+  export const updateBundle = (url, version) => {
+    hotUpdate.downloadBundleUri(ReactNativeBlobUtil, url, version, {
+      updateSuccess: () => {
+        // console.log('Update successful!');
+      },
+      updateFail: (message) => {
+        // Alert.alert('Update failed!', message, [
+        //   {
+        //     text: 'Cancel',
+        //     onPress: () => console.log('Cancel Pressed'),
+        //     style: 'cancel',
+        //   },
+        // ]);
+      },
+      // restartAfterInstall: true,
+    });
   }

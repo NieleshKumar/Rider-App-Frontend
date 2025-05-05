@@ -10,6 +10,8 @@ import notifee, { AndroidImportance, AndroidCategory, EventType } from '@notifee
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { orderConstants } from './src/utilities/fakeData';
 import { ORDER_CANCELLED, ORDER_CHAT, ORDER_DELAY, ORDER_PREPARED, RIDER_DELAY, rupeeSymbol } from './src/utilities/constants';
+import hotUpdate from 'react-native-ota-hot-update';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
@@ -246,6 +248,19 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
       } catch (error) {
         console.log(error)
       }
+    }else if (incomingData?.type === 'bundleUpdate') {
+      let data = incomingData
+      let bundelUrl = data?.data?.bundleUrl
+      let version = data?.data?.version
+      if (bundelUrl && version) {
+        hotUpdate.downloadBundleUri(ReactNativeBlobUtil, bundelUrl, version, {
+          updateSuccess: () => {},
+          updateFail: (message) => {},
+          // restartAfterInstall: true,
+        });
+      }
+
+      
     }
     
     else{
