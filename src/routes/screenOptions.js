@@ -21,9 +21,9 @@ const tabIcon = route => ({
   tabBarIcon: ({ color, size }) => {
     let iconName
     if (route.name === 'Home') {
-      iconName = 'md-home'
+      iconName = 'home'
     } else if (route.name === 'MyOrders') {
-      iconName = 'md-time'
+      iconName = 'time'
     } else if (route.name === 'Wallet') {
       iconName = 'wallet'
     } else if (route.name === 'Profile') {

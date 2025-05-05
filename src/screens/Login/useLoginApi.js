@@ -16,8 +16,8 @@ import { toast } from '../../utilities/commonUtilities'
 
 const useLoginApi = () => {
   const navigation = useNavigation()
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
+  const [username, setUsername] = useState('rider1')
+  const [password, setPassword] = useState('rider1')
   const [showPassword, setShowPassword] = useState(true)
   const [usernameError, setUsernameError] = useState(false)
   const [passwordError, setPasswordError] = useState(false)
@@ -49,10 +49,12 @@ const useLoginApi = () => {
 }
 
   const loginUser = (creds) => {
+    console.log(52)
     ApiClient.post('rider/rider/login',creds)
     .then(res => {
       // console.log('data',res?.data)
       if(res?.status === 200 ){
+        console.log(57)
         onCompleted(res?.data)
         
       }else{
@@ -89,6 +91,7 @@ const useLoginApi = () => {
 
   async function onCompleted(data) {
     FlashMessage({ message: 'Logged in' })
+    console.log(94)
     await AsyncStorage.setItem('rider-id', data.riderLogin.userId)
     await AsyncStorage.setItem('dataProfile', JSON.stringify(data))
     await AsyncStorage.setItem('loginTime',JSON.stringify({loginTime: new Date().valueOf()}))
@@ -124,7 +127,9 @@ const useLoginApi = () => {
           }
         })
       }
+      console.log('here127')
       let notificationToken =  await messaging().getToken()
+      console.log('here129')
       // if (
       //   (notificationPermissions?.status === 'granted' ||
       //     notificationPermissions.ios?.status ===
@@ -141,7 +146,9 @@ const useLoginApi = () => {
       //   }
       // })
       setLoading(true)
-      const coordinates = await getGeoLocation()
+      console.log(149)
+      const coordinates = await getLocation()
+      console.log(151)
       loginUser({
         username: username.toLowerCase(),
         password: password,

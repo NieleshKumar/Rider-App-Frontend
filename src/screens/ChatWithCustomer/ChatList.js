@@ -122,7 +122,7 @@ const ChatList = ({navigation, route}) => {
                 flexDirection: 'row',
                 justifyContent: 'center'
             }}>
-                <Icon name='refresh'/>
+                <Icon name='refresh' type='ionicons'/>
                 <TextDefault H5>Drag to refresh chat list</TextDefault>
                 </View>
             <FlatList

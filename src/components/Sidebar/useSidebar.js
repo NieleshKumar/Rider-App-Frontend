@@ -24,9 +24,9 @@ const datas = [
   },
   {
     title: 'Support',
-    icon: 'support-agent',
+    icon: 'support',
     navigateTo: "ChatWithCustomer",
-    type: "MaterialIcons"
+    // type: "MaterialIcons"
   },
   {
     title: 'Change Password',

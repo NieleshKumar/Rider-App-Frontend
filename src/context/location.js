@@ -14,6 +14,7 @@ export const LocationProvider = ({ children }) => {
 
   const getLocationPermission = async() => {
     const { status } = await Location.getForegroundPermissionsAsync()
+    console.log({status})
     if (status === 'granted') {
       setLocationPermission(true)
     }

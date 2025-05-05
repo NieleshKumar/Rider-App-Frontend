@@ -22,7 +22,7 @@ export default StyleSheet.create({
   sendIcon: { marginBottom: 7, marginRight: 10 },
   emptyChat: {
     marginTop: '160%',
-    transform: [{ scaleY: -1 }],
+    transform: [{ scale: -1 }],
     // marginLeft: '17%',
     alignSelf: 'center'
   },

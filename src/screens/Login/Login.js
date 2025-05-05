@@ -40,7 +40,7 @@ export default function Login() {
   const { locationPermission } = useLocationContext()
 
   const navigation = useNavigation()
-
+console.log({locationPermission})
   return (
     <SafeAreaView style={[styles.flex, styles.bgColor]}>
       {
