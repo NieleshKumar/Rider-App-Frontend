@@ -2,10 +2,10 @@ import React from 'react'
 import { View, StatusBar, Image, Dimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import styles from './style'
-import { Ionicons } from '@expo/vector-icons'
 import colors from '../../utilities/colors'
 import { useNavigation } from '@react-navigation/native'
 import images from '../../utilities/images'
+import { Icon } from 'react-native-elements'
 const { height } = Dimensions.get('window')
 const WalletScreenBg = ({ children, backBtn = false }) => {
   const navigation = useNavigation()
@@ -19,9 +19,10 @@ const WalletScreenBg = ({ children, backBtn = false }) => {
       <View style={styles.container}>
         {backBtn && (
           <View style={styles.icon}>
-            <Ionicons
+            <Icon
               onPress={() => navigation.goBack()}
               name="chevron-back"
+              type='ionicon'
               size={24}
               color={colors.white}
             />

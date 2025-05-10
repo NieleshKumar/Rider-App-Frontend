@@ -1,7 +1,6 @@
 import { ScrollView, View, Image, TouchableOpacity } from 'react-native'
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { Ionicons } from '@expo/vector-icons'
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps'
 import MapViewDirections from 'react-native-maps-directions'
 import styles from './styles'
@@ -128,9 +127,10 @@ const OrderDetail = () => {
           )}
         </View>
         <View style={styles.iconView}>
-          <Ionicons
+          <Icon
             onPress={() => navigation.goBack()}
             name="chevron-back"
+            type="ionicon"
             size={26}
             color={colors.white}
             style={styles.icon}

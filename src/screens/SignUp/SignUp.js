@@ -11,7 +11,6 @@ import styles from './styles'
 import colors from '../../utilities/colors'
 import i18n from '../../../i18n'
 import TextDefault from '../../components/Text/TextDefault/TextDefault'
-import { FontAwesome } from '@expo/vector-icons'
 import Spinner from '../../components/Spinner/Spinner'
 import useSignUpApi from './useSignUpApi'
 import { scale } from '../../utilities/scaling'
@@ -166,9 +165,10 @@ export default function SignUp() {
               value={password}
               onChangeText={text => handleChange("password",text)}
             />
-            <FontAwesome
+            <Icon
               onPress={() => setShowPassword(!showPassword)}
               name={showPassword ? 'eye' : 'eye-slash'}
+              type='font-awesome'
               size={24}
               style={styles.eyeBtn}
             />
@@ -197,9 +197,10 @@ export default function SignUp() {
               value={confirmPassword}
               onChangeText={text => handleChange("confirmPassword",text)}
             />
-            <FontAwesome
+            <Icon
               onPress={() => setShowPassword(!showPassword)}
               name={showPassword ? 'eye' : 'eye-slash'}
+              type='font-awesome'
               size={24}
               style={styles.eyeBtn}
             />

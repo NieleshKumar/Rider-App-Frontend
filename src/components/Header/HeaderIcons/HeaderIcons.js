@@ -1,5 +1,4 @@
 import React from 'react'
-import { Ionicons, MaterialIcons } from '@expo/vector-icons'
 import styles from './styles'
 import { useNavigation } from '@react-navigation/native'
 // import { HeaderBackButton } from '@react-navigation/stack'
@@ -7,6 +6,7 @@ import PropTypes from 'prop-types'
 import { TouchableOpacity } from 'react-native'
 import colors from '../../../utilities/colors'
 import { scale } from '../../../utilities/scaling'
+import { Icon } from 'react-native-elements'
 
 function BackButton(props) {
   const navigation = useNavigation()
@@ -23,9 +23,10 @@ function BackButton(props) {
 
       {props.icon === 'leftArrow' ?
 
-        <Ionicons
+        <Icon
           name="chevron-back"
           size={scale(30)}
+          type="ionicon"
           color={colors.white}
           style={{
             
@@ -40,7 +41,7 @@ function BackButton(props) {
 
         :
 
-        <MaterialIcons
+        <Icon
           name="menu"
           size={scale(30)}
           style={styles.leftIconPadding}

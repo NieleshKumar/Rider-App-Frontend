@@ -1,9 +1,9 @@
 import React, { useLayoutEffect, useState, useContext, useEffect } from 'react'
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { Ionicons } from '@expo/vector-icons'
 import UserContext from '../../context/user'
 import getEnvVars from '../../../environment'
 import { useLocationContext } from '../../context/location'
+import { Icon } from 'react-native-elements'
 
 const useOrderDetail = () => {
   const navigation = useNavigation()
@@ -22,9 +22,10 @@ const useOrderDetail = () => {
       headerRight: null,
       headerTitle: null,
       headerLeft: () => (
-        <Ionicons
+        <Icon
           onPress={() => navigation.navigate('Home')}
           name="chevron-back"
+          type="ionicon"
           size={24}
           color="black"
         />

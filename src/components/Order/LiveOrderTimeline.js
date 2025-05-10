@@ -9,9 +9,9 @@ import colors from '../../utilities/colors';
 import { getTimeLineData } from './TimelineUtils/LiveTimelineUtils';
 import { scale } from '../../utilities/scaling';
 import {useOrder} from './useOrder';
-import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { useUserContext } from '../../context/user';
+import { Icon } from 'react-native-vector-icons/Icon';
 
 const TimelineHeader = () => (
     <View style={styles.timelineHeadingContainer}>
@@ -44,9 +44,10 @@ const LiveOrderTimeline = () => {
 
         <View style={styles.exampleContainer}>
           <View style={{position: 'absolute'}}>
-          <Ionicons
+          <Icon
             onPress={() => navigation.goBack()}
             name="chevron-back"
+            type="ionicon"
             size={26}
             color={colors.white}
             style={{ position: 'absolute',

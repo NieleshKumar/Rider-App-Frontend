@@ -2,8 +2,6 @@ import React, { useContext, useEffect, useState } from 'react'
 import { AppState, Image, Modal, Platform, Text, TouchableOpacity, View } from 'react-native'
 import { GiftedChat, Bubble, Send, Composer } from 'react-native-gifted-chat'
 import { useChatScreen } from './useChatScreen'
-import FontAwesome from 'react-native-vector-icons/FontAwesome'
-import { Ionicons, Entypo } from '@expo/vector-icons'
 import TextDefault from '../../components/Text/TextDefault/TextDefault'
 import styles from './styles'
 import colors from '../../utilities/colors'
@@ -13,7 +11,7 @@ import { AuthContext } from '../../context/auth'
 import { useprofileContext } from '../../context/profile'
 import { scale } from '../../utilities/scaling'
 import { base64Text, getbase64Image } from '../../utilities/utils'
-import { Dialog } from 'react-native-elements'
+import { Dialog, Icon } from 'react-native-elements'
 import ImageView from "react-native-image-viewing";
 import { toast } from '../../utilities/commonUtilities'
 import AsyncStorage from '@react-native-async-storage/async-storage'
@@ -106,9 +104,10 @@ const ChatScreen = ({ navigation, route }) => {
         {image.map(item => (
           <View key={`${Math.random()}`} style={styles.accessoryContainer}>
             <Image source={{ uri: item }} style={styles.accessoryImg} />
-            <Entypo
+            <Icon
               onPress={() => filterImages(item)}
               name="circle-with-cross"
+              type='entypo'
               size={18}
               style={styles.accessoryIcon}
               color="black"
@@ -123,8 +122,9 @@ const ChatScreen = ({ navigation, route }) => {
     return (
       <Send {...props} sendButtonProps={{ ...props, onPress: onSend }}>
         <View>
-          <Ionicons
+          <Icon
             name="send"
+            type="ionicon"
             size={30}
             color={colors.black}
             style={styles.sendIcon}
@@ -170,7 +170,7 @@ const ChatScreen = ({ navigation, route }) => {
 
   const scrollToBottomComponent = () => {
     return (
-      <FontAwesome name="angle-double-down" size={22} color={colors.primary} />
+      <Icon type='font-awesome' name="angle-double-down" size={22} color={colors.primary} />
     )
   }
 
@@ -212,16 +212,18 @@ const ChatScreen = ({ navigation, route }) => {
   const renderComposer = props => (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
       <Composer {...props} />
-      <Ionicons
+      <Icon
             name="attach"
+            type="ionicon"
             size={30}
             onPress={pickImage}
             color={colors.darkgreen}
             style={styles.sendIcon}
           />
-          <Ionicons
+          <Icon
             onPress={() => onSend({orderId})}
             name="send"
+            type="ionicon"
             size={30}
             color={colors.darkgreen}
             style={styles.sendIcon}

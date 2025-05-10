@@ -7,8 +7,7 @@ import { scale } from '../../utilities/scaling'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import styles from '../SignUp/styles'
 import { BackButton } from '../../components/Header/HeaderIcons/HeaderIcons'
-import { FAB, Image } from 'react-native-elements'
-import { FontAwesome } from '@expo/vector-icons'
+import { FAB, Icon, Image } from 'react-native-elements'
 import Spinner from '../../components/Spinner/Spinner'
 import colors from '../../utilities/colors'
 import ImagePicker from 'react-native-image-crop-picker';
@@ -276,9 +275,10 @@ const Account = () => {
               value={password}
               onChangeText={text => handleChange("password", text)}
             />
-            <FontAwesome
+            <Icon
               onPress={() => setShowPassword(!showPassword)}
               name={showPassword ? 'eye' : 'eye-slash'}
+              type='font-awesome'
               size={24}
               style={styles.eyeBtn}
             />
@@ -307,9 +307,10 @@ const Account = () => {
               value={confirmPassword}
               onChangeText={text => handleChange("confirmPassword", text)}
             />
-            <FontAwesome
+            <Icon
               onPress={() => setShowPassword(!showPassword)}
               name={showPassword ? 'eye' : 'eye-slash'}
+              type='font-awesome'
               size={24}
               style={styles.eyeBtn}
             />

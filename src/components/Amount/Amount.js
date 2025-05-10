@@ -3,10 +3,10 @@ import React, { useContext } from 'react'
 import styles from './style'
 import TextDefault from '../Text/TextDefault/TextDefault'
 import colors from '../../utilities/colors'
-import { FontAwesome5 } from '@expo/vector-icons'
 import { useNavigation } from '@react-navigation/native'
 import ConfigurationContext from '../../context/configuration'
 import { rupeeSymbol } from '../../utilities/constants'
+import { Icon } from 'react-native-elements'
 
 const Amount = ({
   text,
@@ -41,9 +41,10 @@ const Amount = ({
           {amount}
         </TextDefault>
         {icon && (
-          <FontAwesome5
+          <Icon
             style={styles.icon}
             name="chevron-right"
+            type='font-awesome-5'
             size={24}
             color={bg ? colors.white : colors.black}
           />

@@ -10,11 +10,10 @@ import { SelectCountry, Dropdown } from 'react-native-element-dropdown';
 import { REPORT_IMAGE_COUNT, liveOrderIssues, reportIssues } from '../../utilities/constants'
 import GridImageView from 'react-native-grid-image-viewer';
 import ImagePicker from 'react-native-image-crop-picker';
-import { FontAwesome, AntDesign } from '@expo/vector-icons'
 import { getBase64Image, toast } from '../../utilities/commonUtilities'
 import Spinner from '../../components/Spinner/Spinner'
 // import { useAccountApi } from './useAccountApi'
-import { Dialog } from 'react-native-elements'
+import { Dialog, Icon } from 'react-native-elements'
 import styles from '../../screens/SignUp/styles'
 import useOrderApi from '../../screens/NewOrders/useOrderApi'
 import { useOrder } from './useOrder'
@@ -184,9 +183,10 @@ const LiveOrderReport = () => {
                     width: '100%'
                     }}>
                 <View >
-                <FontAwesome
+                <Icon
                     onPress={() =>  pickImage('camera')}
                     name={'camera'}
+                    type='font-awesome'
                     size={30}
                     style={{ marginTop: scale(25), alignSelf: 'center'}}
                 // style={styles.eyeBtn}
@@ -194,9 +194,10 @@ const LiveOrderReport = () => {
                 <TextDefault H4 bolder >Camera</TextDefault>
                 </View>
                 <View>
-                <FontAwesome
+                <Icon
                     onPress={() =>  pickImage('gallery')}
                     name={'photo'}
+                    type='font-awesome'
                     size={30}
                     style={{ marginTop: scale(25), alignSelf: 'center', }}
                 // style={styles.eyeBtn}
@@ -396,8 +397,9 @@ const LiveOrderReport = () => {
 
                     <TextLabel label={"Add images:"}  />
                     { reportIssue?.images === undefined ||
-                    reportIssue?.images?.length < REPORT_IMAGE_COUNT ? <FontAwesome
+                    reportIssue?.images?.length < REPORT_IMAGE_COUNT ? <Icon
                         onPress={() => setImageTypeDialog(true)}
+                        type='font-awesome'
                         name={ 'plus-circle'}
                         size={30}
                         style={{alignSelf: 'flex-end', marginTop: scale(25), marginLeft:  scale(100)}}
@@ -419,9 +421,10 @@ const LiveOrderReport = () => {
                                 resizeMode: 'contain'
                             }}
                         />
-                        <AntDesign
+                        <Icon
                         onPress={() =>  deleteImage(img)}
                         name={ 'delete'}
+                        type='antdesign'
                         size={25}
                         color={'red'}
                         style={{ 

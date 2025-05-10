@@ -18,7 +18,6 @@ import { Icon } from 'react-native-elements'
 import { useprofileContext } from '../../context/profile'
 
 import UserContext, { useUserContext } from '../../context/user'
-import { FontAwesome5, Ionicons } from '@expo/vector-icons'
 
 
 const LiveOrderInfoNew = () => {
@@ -249,7 +248,7 @@ const LiveOrderInfoNew = () => {
                         activeOpacity={0.8}
                         onPress={getOrderupdate}
                         >
-                  <Ionicons key={'refresh'} size={25} name="refresh" style={{marginLeft: scale(10)}} color={colors.primary}/>
+                  <Icon type="ionicon" key={'refresh'} size={25} name="refresh" style={{marginLeft: scale(10)}} color={colors.primary}/>
                     </TouchableOpacity>
                   }
 
@@ -274,7 +273,7 @@ const LiveOrderInfoNew = () => {
                             View Order
 
                         </TextDefault>
-                        <FontAwesome5 key={'file-invoice'} size={25} name="file-invoice" color={colors.white}/>
+                        <Icon type='font-awesome-5' key={'file-invoice'} size={25} name="file-invoice" color={colors.white}/>
                     </TouchableOpacity>
                     
                     

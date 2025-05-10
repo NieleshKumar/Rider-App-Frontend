@@ -4,11 +4,11 @@ import { View } from 'react-native'
 import { textStyles } from '../utilities/textStyles'
 import { scale } from '../utilities/scaling'
 import colors from '../utilities/colors'
-import { Ionicons } from '@expo/vector-icons'
 import {
   getFocusedRouteNameFromRoute,
   useRoute
 } from '@react-navigation/native'
+import { Icon } from 'react-native-elements'
 
 const screenOptions = props => {
   const route = useRoute()
@@ -33,7 +33,7 @@ const tabIcon = route => ({
     }
     return (
       <View style={{ paddingTop: scale(10), paddingHorizontal: scale(12) }}>
-        <Ionicons name={iconName} size={size} color={color} />
+        <Icon type='ionicon' name={iconName} size={size} color={color} />
       </View>
     )
   }

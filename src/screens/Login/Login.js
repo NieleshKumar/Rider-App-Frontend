@@ -11,7 +11,6 @@ import styles from './styles'
 import colors from '../../utilities/colors'
 import i18n from '../../../i18n'
 import TextDefault from '../../components/Text/TextDefault/TextDefault'
-import { FontAwesome } from '@expo/vector-icons'
 import Spinner from '../../components/Spinner/Spinner'
 import useLogin from './useLogin'
 import useLoginApi from './useLoginApi'
@@ -21,6 +20,7 @@ import { useLocationContext } from '../../context/location'
 import LocationPermissions from '../LocationPermissions/LocationPermissions'
 import images from '../../utilities/images'
 import DeviceInfo from 'react-native-device-info'
+import { Icon } from 'react-native-elements'
 
 
 export default function Login() {
@@ -84,8 +84,9 @@ export default function Login() {
               value={password}
               onChangeText={e => setPassword(e)}
             />
-            <FontAwesome
+            <Icon
               onPress={() => setShowPassword(!showPassword)}
+              type='font-awesome'
               name={showPassword ? 'eye' : 'eye-slash'}
               size={24}
               style={styles.eyeBtn}

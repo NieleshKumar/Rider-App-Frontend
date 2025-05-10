@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useLayoutEffect, useContext } from 'react'
-import { Ionicons, FontAwesome5 } from '@expo/vector-icons'
 import { callNumber } from '../../utilities/callNumber'
 import colors from '../../utilities/colors'
 import { ActivityIndicator, Alert, View } from 'react-native'
@@ -133,9 +132,10 @@ export const useChatScreen = ({ navigation, route }) => {
         color: colors.primary
       },
       headerLeft: () => (
-        <Ionicons
+        <Icon
           name="chevron-back"
           size={26}
+          type="ionicon"
           color={colors.white}
           style={{
             marginLeft: 10,

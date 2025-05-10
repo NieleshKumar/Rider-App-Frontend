@@ -10,11 +10,10 @@ import { SelectCountry,Dropdown } from 'react-native-element-dropdown';
 import { REPORT_IMAGE_COUNT, reportIssues } from '../../utilities/constants'
 import GridImageView from 'react-native-grid-image-viewer';
 import ImagePicker from 'react-native-image-crop-picker';
-import { FontAwesome, AntDesign } from '@expo/vector-icons'
 import { getBase64Image } from '../../utilities/commonUtilities'
 import Spinner from '../../components/Spinner/Spinner'
 import { useAccountApi } from './useAccountApi'
-import { Dialog } from 'react-native-elements'
+import { Dialog, Icon } from 'react-native-elements'
 import images from '../../utilities/images'
 
 const { height, width } = Dimensions.get('screen')
@@ -121,9 +120,10 @@ const Report = () => {
                     width: '100%'
                     }}>
                 <View >
-                <FontAwesome
+                <Icon
                     onPress={() =>  pickImage('camera')}
                     name={'camera'}
+                    type='font-awesome'
                     size={30}
                     style={{ marginTop: scale(25), alignSelf: 'center'}}
                 // style={styles.eyeBtn}
@@ -131,9 +131,10 @@ const Report = () => {
                 <TextDefault H4 bolder >Camera</TextDefault>
                 </View>
                 <View>
-                <FontAwesome
+                <Icon
                     onPress={() =>  pickImage('gallery')}
                     name={'photo'}
+                    type='font-awesome'
                     size={30}
                     style={{ marginTop: scale(25), alignSelf: 'center', }}
                 // style={styles.eyeBtn}
@@ -200,8 +201,9 @@ const Report = () => {
 
                     <TextLabel label={"Add images:"}  />
                     { reportIssue?.images === undefined ||
-                    reportIssue?.images?.length < REPORT_IMAGE_COUNT ? <FontAwesome
+                    reportIssue?.images?.length < REPORT_IMAGE_COUNT ? <Icon
                         onPress={() => setImageTypeDialog(true)}
+                        type='font-awesome'
                         name={ 'plus-circle'}
                         size={30}
                         style={{alignSelf: 'flex-end', marginTop: scale(25), marginLeft:  scale(100)}}
@@ -223,9 +225,10 @@ const Report = () => {
                                             resizeMode: 'contain'
                                         }}
                                     />
-                                    <AntDesign
+                                    <Icon
                                         onPress={() => deleteImage(img)}
                                         name={'delete'}
+                                        type='antdesign'
                                         size={25}
                                         color={'red'}
                                         style={{
