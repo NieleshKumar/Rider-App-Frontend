@@ -11,7 +11,8 @@ import { scale } from '../../utilities/scaling';
 import {useOrder} from './useOrder';
 import { useNavigation } from '@react-navigation/native';
 import { useUserContext } from '../../context/user';
-import { Icon } from 'react-native-vector-icons/Icon';
+import { Icon } from 'react-native-elements';
+// import { Icon } from 'react-native-vector-icons/Icon';
 
 const TimelineHeader = () => (
     <View style={styles.timelineHeadingContainer}>

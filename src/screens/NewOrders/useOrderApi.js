@@ -241,7 +241,7 @@ const useOrderApi = () => {
       .finally(() => setUpdatingOrderStatus(false))
   }
 
-  const getOrderInfo = async (orderId) => {
+  const getRiderOrders = async (orderId) => {
     setUpdatingOrderStatus(true)
     ApiClient.get(`orders/riderOrders/${userData?._id}`)
     .then(res => {
@@ -251,6 +251,20 @@ const useOrderApi = () => {
         orderRoute: res?.data?.orderRoute
         // riderOrders: []
        })
+    })
+    .catch((err) => {
+      console.log(err)
+      setErrorAssigned(err?.message)
+    })
+    .finally(() => setUpdatingOrderStatus(false))
+  }
+
+  const getOrderInfo = async (orderId) => {
+    setUpdatingOrderStatus(true)
+    ApiClient.get(`orders/orderInfo/${orderId}`)
+    .then(res => {
+      console.log(res.data?.order, 266)
+      return res.data?.order
     })
     .catch((err) => {
       console.log(err)
@@ -311,6 +325,7 @@ const useOrderApi = () => {
         rejectMultiOrder,
         noResponseOrder,
         saveReportedIssue,
+        getRiderOrders,
         getOrderInfo
     }
 }

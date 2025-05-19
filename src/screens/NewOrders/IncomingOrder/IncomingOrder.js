@@ -18,6 +18,7 @@ import { AuthContext } from '../../../context/auth';
 import { scale } from '../../../utilities/scaling';
 import { Button, Dialog, Icon } from 'react-native-elements';
 import TextDefault from '../../../components/Text/TextDefault/TextDefault';
+import useApiClient from '../../../utilities/ApiConstants';
 
 const fontColor = { color: 'white' }
 
@@ -25,6 +26,7 @@ const { width, height } = Dimensions.get('screen')
 
 const IncomingOrder = () => {
     const navigation = useNavigation()
+    const {ApiClient} = useApiClient()
     const route = useRoute()
     const {ongoingOrders, setOngoingOrders, setDataAssigned, dataAssigned, setAvailableOrders} = useUserContext()
     const { token , userData, setUserData, logout} = useContext(AuthContext)
@@ -41,7 +43,7 @@ const IncomingOrder = () => {
     const [orderData, setOrderData] = useState(fakeData)
     const [loading, setLoading] = useState(false)
     const [showCancelDialog, setShowCancelDialog] = useState(false)
-    const {acceptOrder, rejectOrder, acceptMultiOrder, rejectMultiOrder, noResponseOrder} = useOrderApi()
+    const {acceptOrder, rejectOrder, acceptMultiOrder, rejectMultiOrder, noResponseOrder, getOrderInfo} = useOrderApi()
     const earnings =Number(
         (orderData?.billBreakDown?.riderShare ?? 0) +
         (orderData?.billBreakDown?.additionalRiderShare ?? 0))?.toFixed(2)
@@ -57,11 +59,27 @@ const IncomingOrder = () => {
         notification = await AsyncStorage.getItem('orderNotification')
         let notifData = JSON.parse(notification)
         if(notifData){
-            setNotificationData(notifData)
-            setOrderData(notifData?.data)
-            setRouteData(notifData?.data)
-            await AsyncStorage.removeItem('notification');
-            await AsyncStorage.removeItem('orderNotification');
+            if(!notifData?.data){
+                try {
+                    
+                    const resp = await ApiClient.get(`orders/orderInfo/${notifData?.id}`)
+                    notifData['data']=resp?.data?.order
+                   
+                    setNotificationData(notifData)
+                    setOrderData(notifData?.data)
+                    setRouteData(notifData?.data)
+                    await AsyncStorage.removeItem('notification');
+                    await AsyncStorage.removeItem('orderNotification');
+                } catch (error) {
+                    console.log(error)
+                }
+            }else{
+                setNotificationData(notifData)
+                setOrderData(notifData?.data)
+                setRouteData(notifData?.data)
+                await AsyncStorage.removeItem('notification');
+                await AsyncStorage.removeItem('orderNotification');
+            }
         }
         
     }

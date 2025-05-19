@@ -1,3 +1,4 @@
+import { BASE_URL } from "./ApiConstants"
 import colors from "./colors"
 import images from "./images"
 
@@ -168,3 +169,5 @@ export const rejectionInterval = 24 * 60 * 60 * 1000
 export const rejectionLimit = 2
 
 export const NO_RESPONSE_FINE = 5
+
+export const orderInfoUrl = `${BASE_URL}orders/orderInfo`

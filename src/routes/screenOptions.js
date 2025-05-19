@@ -9,6 +9,7 @@ import {
   useRoute
 } from '@react-navigation/native'
 import { Icon } from 'react-native-elements'
+// import { Icon } from 'react-native-elements'
 
 const screenOptions = props => {
   const route = useRoute()

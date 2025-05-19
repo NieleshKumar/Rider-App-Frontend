@@ -9,19 +9,18 @@ import messaging from '@react-native-firebase/messaging'
 import notifee, { AndroidImportance, AndroidCategory, EventType } from '@notifee/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { orderConstants } from './src/utilities/fakeData';
-import { ORDER_CANCELLED, ORDER_CHAT, ORDER_DELAY, ORDER_PREPARED, RIDER_DELAY, rupeeSymbol } from './src/utilities/constants';
+import { ORDER_CANCELLED, ORDER_CHAT, ORDER_DELAY, ORDER_PREPARED, RIDER_DELAY, orderInfoUrl, rupeeSymbol } from './src/utilities/constants';
 import hotUpdate from 'react-native-ota-hot-update';
 import ReactNativeBlobUtil from 'react-native-blob-util';
+import axios from 'axios';
 
+
+messaging().getToken().then(token => console.log(token))
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
     try {
       
-      const channelId = await notifee.createChannel({
-        id: 'important',
-        name: 'Important Notifications',
-        importance: AndroidImportance.HIGH,
-    });
+     
     const message = remoteMessage
     const value = await AsyncStorage.setItem('notification',JSON.stringify(remoteMessage));
     let incomingData = JSON.parse(message?.data?.data ?? '{}')
@@ -29,36 +28,63 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
     // Display a notification
     
     if(incomingData?.data?.type === orderConstants.INCOMINGORDER){
-      let remoteMessage = incomingData?.data
-      notifee.displayNotification({
-        title: '<b> New Incoming order</b>',
-        body: remoteMessage?.message,
-        data: remoteMessage,
-      android: {
-        channelId,
-        smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
-        importance: AndroidImportance.HIGH,
-        category: AndroidCategory.CALL,
-        // pressAction is needed if you want the notification to open the app when pressed
-        pressAction: {
-          id: 'default',    
-        },
-        fullScreenAction:{
-        
-            // // For custom component:
-            // id: 'default',
-            // mainComponent: 'custom-component',
-      
-            // For Android Activity other than the default:
-            importance: AndroidImportance.HIGH,
-              category: AndroidCategory.CALL,
-          id: 'full-screen',
-            launchActivity: 'com.fudeaze.rider.MainActivity',
-            
-        }
-      },
+      try {
+        let token = incomingData?.data?.token
+        let orderId = incomingData?.data?.id
+        let resp = await axios.get(`${orderInfoUrl}/${orderId}`,{headers: {Authorization: token}})
+        if(resp.status !== 200){return}
+  
+  
+        const channelId = await notifee.createChannel({
+          id: 'incoming_order3',
+          name: 'Important Notifications',
+          importance: AndroidImportance.HIGH,
+          category: AndroidCategory.CALL,
+          sound: 'incoming_order',
+          loopSound: true,
       });
-      const res = await AsyncStorage.setItem("incomingOrder", JSON.stringify(incomingData?.data ?? {}))
+        let remoteMessage = incomingData?.data
+        remoteMessage['data']=resp.data?.order
+        notifee.displayNotification({
+          title: '<b> New Incoming order</b>',
+          body: remoteMessage?.message,
+          sound: 'incoming_order',
+          id: 'incoming_order3',
+          data: remoteMessage,
+        android: {
+          channelId,
+          smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+          importance: AndroidImportance.HIGH,
+        
+          category: AndroidCategory.CALL,
+          sound: 'incoming_order',
+          loopSound: true,
+          // pressAction is needed if you want the notification to open the app when pressed
+          pressAction: {
+            id: 'default',    
+          },
+          fullScreenAction:{
+          
+              // // For custom component:
+              // id: 'default',
+              // mainComponent: 'custom-component',
+        
+              // For Android Activity other than the default:
+              importance: AndroidImportance.HIGH,
+                category: AndroidCategory.CALL,
+              id: 'full-screen',
+              launchActivity: 'com.fudeaze.rider.MainActivity',
+              
+          },
+          lightUpScreen: true,
+          
+  
+        },
+        });
+        const res = await AsyncStorage.setItem("incomingOrder", JSON.stringify(incomingData?.data ?? {}))
+      } catch (error) {
+        console.log('error',error)
+      }
     }else if (incomingData?.type === ORDER_CHAT) {
       let data = JSON.parse(remoteMessage?.data?.data ?? "{}")
       let newMessage = data?.data?.messageData?.chatData
@@ -88,6 +114,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
         id: 'important',
         name: 'Important Notifications',
         importance: AndroidImportance.HIGH,
+        sound: 'incoming_order'
     });
     notifee.displayNotification({
       title: data?.title ?? data?.info?.title ?? data?.data?.title ?? NOTIFICATION_CONSTANTS.title,
@@ -95,7 +122,8 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
       data: data?.info ?? data,
       android: {
         channelId,
-  
+        sound: 'incoming_order',
+        loopSound: true,
       // Remote image
       // largeIcon: require('../assets/images/hot_delivery.png'),
       smallIcon: 'ic_launcher',

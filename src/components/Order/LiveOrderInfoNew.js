@@ -23,7 +23,7 @@ import UserContext, { useUserContext } from '../../context/user'
 const LiveOrderInfoNew = () => {
     const navigation = useNavigation()
     const {height} = Dimensions.get('screen')
-    const { acceptOrder, rejectOrder, updateOrder, getOrderInfo} = useOrderApi()
+    const { acceptOrder, rejectOrder, updateOrder, getRiderOrders} = useOrderApi()
     const {ongoingOrders, setOngoingOrders} = useUserContext()
     const {
         updatingOrderStatus,
@@ -170,7 +170,7 @@ const LiveOrderInfoNew = () => {
 
     const getOrderupdate = async() => {
         
-       getOrderInfo(orderData?._id)
+       getRiderOrders(orderData?._id)
        
       }
 
