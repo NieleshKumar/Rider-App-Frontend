@@ -63,6 +63,11 @@ const IncomingOrder = () => {
                 try {
                     
                     const resp = await ApiClient.get(`orders/orderInfo/${notifData?.id}`)
+                    if(resp.status !==200){
+                        toast('Something Went Wrong !!','error')
+                        navigation.goBack()
+                        return
+                    }
                     notifData['data']=resp?.data?.order
                    
                     setNotificationData(notifData)
