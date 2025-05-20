@@ -19,6 +19,9 @@ import { scale } from '../../../utilities/scaling';
 import { Button, Dialog, Icon } from 'react-native-elements';
 import TextDefault from '../../../components/Text/TextDefault/TextDefault';
 import useApiClient from '../../../utilities/ApiConstants';
+import SystemSetting from 'react-native-system-setting'
+import { Audio } from 'expo-av'
+import sounds from '../../../utilities/sounds';
 
 const fontColor = { color: 'white' }
 
@@ -54,6 +57,8 @@ const IncomingOrder = () => {
     const distance = orderData?.billBreakDown?.distance ?? 0
     const [notifData, setNotifData] = useState(null)
     const [orderType, setOrderType] = useState(SINGLE_ORDER)
+    const [sound, setSound] = useState(null)
+    const [systemVolume, setSystemVolume] = useState(null)
     const removeNotification = async() => {
         let notification = await AsyncStorage.getItem('notification')
         notification = await AsyncStorage.getItem('orderNotification')
@@ -75,6 +80,7 @@ const IncomingOrder = () => {
                     setRouteData(notifData?.data)
                     await AsyncStorage.removeItem('notification');
                     await AsyncStorage.removeItem('orderNotification');
+                    playSound()
                 } catch (error) {
                     console.log(error)
                 }
@@ -99,6 +105,7 @@ const IncomingOrder = () => {
     
 
     const slideConfirmed = () => {
+        stopSound()
         setLoading(true)
        
             acceptOrder(orderData).then(res => {
@@ -145,6 +152,7 @@ const IncomingOrder = () => {
     }, [])
 
     const handleRejectOrder = () => {
+        stopSound()
         setShowCancelDialog(false)
         orderType === MULTI_ORDER ?
         rejectMultiOrder(notifData?.orderData, notifData?.id) :
@@ -153,6 +161,7 @@ const IncomingOrder = () => {
 
     const noResponse = () => {
         // noResponseOrder({orderData, orderType})
+        stopSound()
         rejectOrder({orderData, type:'noResponse'} )
     }
 
@@ -231,6 +240,45 @@ const IncomingOrder = () => {
           </Dialog>
         )
       }
+
+      const playSound = async () => {
+        await stopSound()
+        const { sound } = await Audio.Sound.createAsync(
+          sounds.incoming_order
+        )
+        const sysVolume = await SystemSetting.getVolume();
+        setSystemVolume(sysVolume)
+        SystemSetting.setVolume(1.0)
+
+        await sound.setIsLoopingAsync(true)
+        await Audio.setAudioModeAsync({
+          allowsRecordingIOS: false,
+          staysActiveInBackground: true,
+          interruptionModeIOS: (Audio.INTERRUPTION_MODE_IOS_DUCK_OTHERS = 2),
+          playsInSilentModeIOS: true,
+          shouldDuckAndroid: true,
+          interruptionModeAndroid: (Audio.INTERRUPTION_MODE_ANDROID_DUCK_OTHERS = 2),
+          playThroughEarpieceAndroid: false
+        })
+        await sound.playAsync()
+        setSound(sound)
+      }
+      const stopSound = async () => {
+        if(systemVolume !== null){
+            SystemSetting.setVolume(systemVolume)
+        }
+        await sound?.unloadAsync()
+      }
+
+
+    useEffect(() => {
+        if (systemVolume === null) {
+            SystemSetting.getVolume().then(res => {
+                setSystemVolume(res)
+            }
+            )
+        }
+    }, [])
 
     
     return (

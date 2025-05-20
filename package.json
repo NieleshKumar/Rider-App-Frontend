@@ -88,6 +88,7 @@
     "react-native-screens": "^4.10.0",
     "react-native-simple-timeline": "^0.1.4",
     "react-native-svg": "^15.11.2",
+    "react-native-system-setting": "^1.7.6",
     "react-native-timeline-flatlist": "^0.8.0",
     "react-native-toast-message": "^2.3.0",
     "react-native-vector-icons": "^9.2.0",

@@ -170,4 +170,6 @@ export const rejectionLimit = 2
 
 export const NO_RESPONSE_FINE = 5
 
+export const NO_RESPOSE_TIME = 15
+
 export const orderInfoUrl = `${BASE_URL}orders/orderInfo`

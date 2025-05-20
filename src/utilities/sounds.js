@@ -2,13 +2,16 @@ import RNFS from 'react-native-fs';
 import { isBundle } from './ApiConstants';
 
 const beep = require('../../assets/sounds/beep3.mp3')
+const incoming_order = require('../../assets/sounds/incoming_order.mp3')
 
 let assetType = {
    beep: 'mp3',
+   incoming_order: 'mp3',
 }
 
 let sounds = {
-   beep
+   beep,
+   incoming_order,
 
 }
 

@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
+import { NO_RESPOSE_TIME } from '../../../utilities/constants';
 
 const Countdown = ({price = 0, distance =0, noResponse=() => {}}) => {
-  const [inputValue, setInputValue] = useState(5);
+  const [inputValue, setInputValue] = useState(NO_RESPOSE_TIME);
   const [remainingTime, setRemainingTime] = useState(inputValue);
   const [isCounting, setIsCounting] = useState(false);
 

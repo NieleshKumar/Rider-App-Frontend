@@ -312,7 +312,8 @@ function AppContainer() {
     const unSubscribe = messaging().onMessage(async message => {
       let incomingData = JSON.parse(message?.data?.data ?? '{}')
       if (incomingData?.data?.type === orderConstants.INCOMINGORDER) {
-        displayIncomingOrderNotification(incomingData, () => handleIncomingNotificationCallback(incomingData))
+        handleIncomingNotificationCallback(incomingData)
+        // displayIncomingOrderNotification(incomingData, () => handleIncomingNotificationCallback(incomingData))
       } else if (incomingData?.type === orderConstants.MONEYCREDITED) {
         setMoneyCredited(incomingData?.data?.moneyCredited)
       } else if (incomingData?.type === ORDER_CHAT) {
@@ -429,7 +430,8 @@ function AppContainer() {
       if(storedData?.length){
         let incomingData = JSON.parse(storedData)
         if (incomingData?.data?.type === orderConstants.INCOMINGORDER) {
-          displayIncomingOrderNotification(incomingData, () => handleIncomingNotificationCallback(incomingData))
+          handleIncomingNotificationCallback(incomingData)
+          // displayIncomingOrderNotification(incomingData, () => handleIncomingNotificationCallback(incomingData))
         }else if(incomingData?.type === RIDER_DELAY){
           handleDelayedOrder(incomingData)
         }else if(incomingData?.data?.type === ORDER_CANCELLED){
