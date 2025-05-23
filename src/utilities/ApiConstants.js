@@ -9,7 +9,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 
 
 // export const BASE_URL = "http://10.0.2.2:3000/"
-export const BASE_URL = "https://www.fudeaze.com"
+export const BASE_URL = "https://www.fudeaze.com/"
 // export const BASE_URL = "http://65.0.71.199/"
 
 
