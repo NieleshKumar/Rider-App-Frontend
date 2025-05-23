@@ -20,7 +20,7 @@ import { useLocationContext } from '../../context/location'
 import LocationPermissions from '../LocationPermissions/LocationPermissions'
 import images from '../../utilities/images'
 import DeviceInfo from 'react-native-device-info'
-import { Icon } from 'react-native-elements'
+import { CheckBox, Icon } from 'react-native-elements'
 
 
 export default function Login() {
@@ -84,13 +84,28 @@ export default function Login() {
               value={password}
               onChangeText={e => setPassword(e)}
             />
-            <Icon
+          </View>
+          <View 
+            style={{
+              alignItems: 'flex-end',
+              width: '90%',
+              flexDirection: 'row',
+              justifyContent: 'flex-end'
+            }}
+          >
+          <TouchableOpacity
+            style={{flexDirection: 'row', alignItems: 'center', marginTop: scale(10), justifyContent: 'center'}}
+            onPress={() => setShowPassword(!showPassword)}
+          >
+            <CheckBox 
+              checked={!showPassword}
               onPress={() => setShowPassword(!showPassword)}
-              type='font-awesome'
-              name={showPassword ? 'eye' : 'eye-slash'}
-              size={24}
-              style={styles.eyeBtn}
+              size={scale(18)}
             />
+            <TextDefault bolder H5 center style={{color: colors.buttonBackgroundPink, marginLeft: scale(-20)}}>
+            {'  '}Show Password
+          </TextDefault>
+          </TouchableOpacity>
           </View>
           {passwordError ? (
             <View>

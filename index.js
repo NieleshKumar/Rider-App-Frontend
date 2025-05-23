@@ -6,7 +6,7 @@ import {AppRegistry} from 'react-native';
 import App from './App';
 import {name as appName} from './app.json';
 import messaging from '@react-native-firebase/messaging'
-import notifee, { AndroidImportance, AndroidCategory, EventType } from '@notifee/react-native';
+import notifee, { AndroidImportance, AndroidCategory, EventType, AndroidVisibility } from '@notifee/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { orderConstants } from './src/utilities/fakeData';
 import { ORDER_CANCELLED, ORDER_CHAT, ORDER_DELAY, ORDER_PREPARED, RIDER_DELAY, orderInfoUrl, rupeeSymbol } from './src/utilities/constants';
@@ -54,8 +54,8 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
         android: {
           channelId,
           smallIcon: 'ic_launcher', // optional, defaults to 'ic_launcher'.
+          visibility: AndroidVisibility.PUBLIC,
           importance: AndroidImportance.HIGH,
-        
           category: AndroidCategory.CALL,
           sound: 'incoming_order',
           loopSound: true,
@@ -70,8 +70,9 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
               // mainComponent: 'custom-component',
         
               // For Android Activity other than the default:
+              visibility: AndroidVisibility.PUBLIC,
               importance: AndroidImportance.HIGH,
-                category: AndroidCategory.CALL,
+              category: AndroidCategory.CALL,
               id: 'full-screen',
               launchActivity: 'com.fudeaze.rider.MainActivity',
               

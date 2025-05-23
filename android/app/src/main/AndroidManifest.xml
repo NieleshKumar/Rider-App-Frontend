@@ -18,6 +18,7 @@
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
 <queries>
     <intent>
       <action android:name="android.intent.action.VIEW"/>
@@ -58,7 +59,6 @@
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="com.fudeaze.rider"/>
-        <data android:scheme="exp+food-delivery-rider-multivendor"/>
       </intent-filter>
       </activity>
     </application>
