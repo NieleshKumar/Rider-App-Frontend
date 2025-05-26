@@ -172,7 +172,7 @@ export default function SignUp3() {
           <TextInput
             style={[styles.textInput, usernameError && styles.errorInput]}
             placeholder="IFSC code"
-            keyboardType='number-pad'
+            // keyboardType='number-pad'
             value={ifscCode}
             onChangeText={text => handleChange('ifscCode', text)}
           />

@@ -19,6 +19,7 @@ import OTPTextInput from 'react-native-otp-textinput'
 import { useNavigation } from '@react-navigation/native'
 import { toast } from '../../utilities/commonUtilities'
 import images from '../../utilities/images'
+import { Icon } from 'react-native-elements'
 
 export default function ForgotPassword() {
   const {
@@ -40,6 +41,7 @@ export default function ForgotPassword() {
   const [phoneNumber, setPhoneNumber] = useState("")
   const [phoneNumberError, setPhoneNumberError] = useState("")
   const [otpVerified, setOtpVerified] = useState(false)
+  const [otpText, setOtpText] = useState("")
   const [otp, setOtp] = useState('')
   const [otpSent, setOtpSent] = useState(false)
   const [otpError, setOtpError] = useState(false)
@@ -49,6 +51,7 @@ export default function ForgotPassword() {
   const [showRetypeNewPass, setShowRetypeNewPass] = useState(false)
   const [newPasswordError, setNewPasswordError] = useState("")
   const [passwordChanged, setPasswordChanged] = useState(false)
+
 
 
   function isEnableSendPhoneNumber() {
@@ -67,6 +70,7 @@ const handeButtonClick = () => {
             if(res){
                 setOtpSent(true)
                 setPhoneNumberError("")
+                setOtpText(res?.phoneNumber)
             }else{
                 setPhoneNumberError("Failed to send otp")
             }
@@ -89,7 +93,8 @@ const handeButtonClick = () => {
             if(res){
                 toast("Please login to Continue")
                 setPasswordChanged(true)
-                // navigation.goBack()
+                setOtpText(null)
+                navigation.navigate("Login")
             }else{
                 setNewPasswordError("Failed to change password. please try later!!")
             }
@@ -102,6 +107,7 @@ useEffect(() => {
     setPhoneNumberError("")
     setOtpError("")
     setNewPasswordError("")
+    setOtpText("")
     
   }
 },[phoneNumber, otp, newPassword, retypeNewPassword])
@@ -127,15 +133,16 @@ const btnDisabled = loading ||
         />
         <View style={styles.innerContainer}>
           <TextDefault bolder H4 center style={styles.signInText}>
-            Please Enter your Phone Number
+            Please Enter your {otpSent ? "OTP": "username"}
           </TextDefault>
          {!otpSent ?  <TextInput
             style={[styles.textInput, phoneNumberError && styles.errorInput]}
-            placeholder="Phone Number"
+            placeholder="username"
             value={phoneNumber}
-            keyboardType='number-pad'
+            // keyboardType='number-pad'
             onChangeText={e => setPhoneNumber(e)}
           /> : null}
+          
           {phoneNumberError && !otpSent ? (
             <TextDefault
               style={styles.error}
@@ -158,7 +165,7 @@ const btnDisabled = loading ||
               marginBottom: scale(20)
             }}
           /> : null}
-
+          {otpSent ? <TextDefault H4 bold center>OTP sent to {otpText?.length ? otpText : "registered Mobile"} </TextDefault> : null}
           {otpVerified ? <> 
           <View style={styles.passwordField}>
             <TextInput

@@ -180,7 +180,7 @@ const useLoginApi = () => {
     setLoading(true)
     return new Promise((resolve, reject) => {
 
-        ApiClient.post('/rider/forgotPassword', { phoneNumber })
+        ApiClient.post('/rider/forgotPassword', { username: phoneNumber })
             .then(res => {
                 resolve(true)
                 toast("OTP sent successfully")
@@ -198,7 +198,7 @@ const verifyForgotPassword = (phoneNumber,otp) => {
     setLoading(true)
     return new Promise((resolve, reject) => {
 
-        ApiClient.post('/rider/verifyForgotPassword', { phoneNumber, otp })
+        ApiClient.post('/rider/verifyForgotPassword', { username: phoneNumber, otp })
             .then(res => {
                 resolve(true)
                 toast("OTP Verified successfully")
@@ -219,7 +219,7 @@ const changeForgotPassword = (phoneNumber,otp, newPassword) => {
 
         try {
             
-            ApiClient.post('/rider/changeForgotPassword', { phoneNumber, otp, newPassword })
+            ApiClient.post('/rider/changeForgotPassword', { username:phoneNumber, otp, newPassword })
                 .then(res => {
                     resolve(true)
                     toast("Password changed successfully !!")

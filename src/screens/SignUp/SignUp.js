@@ -20,6 +20,7 @@ import { AuthContext } from '../../context/auth'
 import { toast } from '../../utilities/commonUtilities'
 import { usernameRegex } from '../../utilities/constants'
 import images from '../../utilities/images'
+import { Icon } from 'react-native-elements'
 
 export default function SignUp() {
   const navigation = useNavigation()
