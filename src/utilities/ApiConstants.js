@@ -15,7 +15,7 @@ export const BASE_URL = "https://www.fudeaze.com/"
 
 
 const useApiClient = () => {
-    const { token , userData} = useContext(AuthContext)
+    const { token , userData, setUserData} = useContext(AuthContext)
     // console.log(userData)
     // const {  userData } = useContext(AuthContext)
 
@@ -46,7 +46,7 @@ const useApiClient = () => {
                 return Promise.resolve(null); // Return null in case of 404
               }
 
-            if (response && response.status === 403 && !config.__isRetryRequest) {
+              if (response && response.status === 403 && !config.__isRetryRequest && response?.data?.tokenError) {
                 let fcmToken = await messaging().getToken()
               try {
                 const tokenResponse = await instance.post('/rider/rider/token', {
@@ -58,7 +58,7 @@ const useApiClient = () => {
                 config.headers.Authorization = `${tokenResponse.data.authToken}`;
                 let tempUser = {...userData}
                 tempUser['authToken'] = tokenResponse.data.authToken
-                
+                setUserData(tempUser)
                 // saveInfoAndLogin(tempUser, setUser)
                 await AsyncStorage.setItem('dataProfile', JSON.stringify(tempUser))
                 await AsyncStorage.setItem('loginTime',JSON.stringify({loginTime: new Date().valueOf()}))
