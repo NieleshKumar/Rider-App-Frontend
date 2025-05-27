@@ -23,6 +23,7 @@ import { toast } from '../../utilities/commonUtilities'
 import ImagePicker from 'react-native-image-crop-picker';
 import { getbase64Image } from '../../utilities/utils'
 import images from '../../utilities/images'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export default function SignUp3() {
   const navigation = useNavigation()
@@ -38,10 +39,11 @@ export default function SignUp3() {
     setShowPassword,
     loading,
     height,
-    registerUser
+    registerUser,
+    completeSignUp
   } = useSignUpApi()
 
-  const {signUpData, setSignUpData} = useContext(AuthContext)
+  const { userData, setUserData} = useContext(AuthContext)
 
   const {
     name,
@@ -53,11 +55,11 @@ export default function SignUp3() {
     ifscCode,
     passBookImage,
     bankingName=""
-  } = signUpData
+  } = userData
 
 
   const handleChange = (key, value) => {
-    setSignUpData({...signUpData, [key]: value})
+    setUserData({...userData, [key]: value})
   }
 
   const TextLabel = ({label, center=false}) => {
@@ -71,6 +73,7 @@ export default function SignUp3() {
     )
   }
 
+  
 
 
   // const pickImage = async (key) => {
@@ -128,10 +131,13 @@ export default function SignUp3() {
         return
      }
 
-     registerUser(signUpData).then((value) => {
+     completeSignUp(userData).then(async (value) => {
       if(value){
-          toast("Registered Successfully, Please login to continue")
-          navigation.navigate('Login')
+          toast("Registered Successfully")
+          let newData = {...userData, newUser:false}
+          setUserData(newData)
+          await AsyncStorage.setItem('dataProfile', JSON.stringify(newData))
+          navigation.navigate('Orders')
       }else{
           toast("Failed !! Please try later")
       }
@@ -143,7 +149,7 @@ export default function SignUp3() {
 
   return (
     <SafeAreaView style={[styles.flex, styles.bgColor]}>
-      <BackButton icon='leftArrow'/>
+      <BackButton icon='logout'/>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ minHeight: height * 1 }}

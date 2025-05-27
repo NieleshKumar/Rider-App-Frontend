@@ -42,7 +42,7 @@ export default function SignUp2() {
         height
     } = useSignUpApi()
 
-    const {signUpData, setSignUpData} = useContext(AuthContext)
+    const {userData, setUserData, logout} = useContext(AuthContext)
 
     const {
         aadharImage,
@@ -53,10 +53,10 @@ export default function SignUp2() {
         addressLine2,
         city,
         state,
-    } = signUpData
+    } = userData
 
     const handleChange = (key, value) => {
-        setSignUpData({ ...signUpData, [key]: value })
+        setUserData({ ...userData, [key]: value })
     }
 
     const TextLabel = ({ label }) => {
@@ -112,7 +112,8 @@ export default function SignUp2() {
 
     return (
         <SafeAreaView style={[styles.flex, styles.bgColor]}>
-            <BackButton icon='leftArrow' />
+            <BackButton icon='logout' />
+            
             <KeyboardAwareScrollView
                 showsVerticalScrollIndicator={false}
                 scrollEnabled={true}

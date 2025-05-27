@@ -26,7 +26,9 @@ export const ProfileProvider = ({ children }) => {
 
     const { ApiClient } = useApiClient()
     
-
+  useEffect(() => {
+    setEditedData({ ...DEFAULT_USER_SIGNUP, ...userData })
+  }, [userData])
 
     useEffect(() => {
         setUserEdited(!isEqual(originalData,editedData))

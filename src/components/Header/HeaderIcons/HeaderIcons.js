@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import styles from './styles'
 import { useNavigation } from '@react-navigation/native'
 // import { HeaderBackButton } from '@react-navigation/stack'
@@ -7,19 +7,26 @@ import { TouchableOpacity } from 'react-native'
 import colors from '../../../utilities/colors'
 import { scale } from '../../../utilities/scaling'
 import { Icon } from 'react-native-elements'
+import { AuthContext } from '../../../context/auth'
 
 function BackButton(props) {
   const navigation = useNavigation()
-  return (
-    <TouchableOpacity 
-    style={{
-      position: 'absolute',
+  const {signUpData, setSignUpData, logout} = useContext(AuthContext)
+  let arrowStyle= props.icon === 'logout' ? {
+    position: 'absolute',
+      top: scale(10),
+      right:scale(10),
+      zIndex: 100,
+  }: {
+    position: 'absolute',
       top: scale(10),
       left:scale(10),
       zIndex: 100,
-
-  }}
-    onPress={() => props.icon === 'leftArrow' ? navigation.goBack() : null}>
+  }
+  return (
+    <TouchableOpacity 
+    style={arrowStyle}
+    onPress={() => props.icon === 'logout' ? logout() : props.icon === 'leftArrow' ? navigation.goBack() : null}>
 
       {props.icon === 'leftArrow' ?
 
@@ -35,6 +42,28 @@ function BackButton(props) {
             marginLeft: scale(15),
             marginTop: scale(10),
             overflow: 'hidden'
+          }}
+
+        />
+
+        :
+        props.icon === 'logout' ?
+
+        <Icon
+          name="logout"
+          size={scale(30)}
+          // type="ionicon"
+          color={colors.white}
+          style={{
+            
+            backgroundColor: colors.black,
+            borderRadius: scale(5),
+            marginRight: scale(15),
+            marginTop: scale(10),
+            overflow: 'hidden',
+            padding: scale(5),
+            alignItems: 'flex-end',
+            transform: [{ rotate: '180deg' }]
           }}
 
         />

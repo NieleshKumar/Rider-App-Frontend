@@ -9,6 +9,7 @@ import * as Notifications from 'expo-notifications'
 import * as Device from 'expo-device'
 import useApiClient from '../../utilities/ApiConstants'
 import { DEFAULT_USER_SIGNUP } from '../../utilities/constants'
+import { toast } from '../../utilities/commonUtilities'
 
 const RIDER_LOGIN = gql`
   ${riderLogin}
@@ -142,13 +143,50 @@ const useSignUpApi = () => {
       ApiClient.post('/rider/rider/signup', signUpData)
         .then(res => {
           resolve(true)
+          toast(res?.data?.message, 'success')
           setLoading(false)
         }).catch(err => {
+          toast(err?.data?.message, 'error')
           reject(err?.response?.data?.message)
           setLoading(false)
         })
     })
   }
+
+  const completeSignUp = (userData) => {
+    setLoading(true)
+    return new Promise((resolve, reject) => {
+      ApiClient.post('/rider/completeSignUp', userData)
+        .then(res => {
+          resolve(true)
+          toast(res?.data?.message, 'success')
+          setLoading(false)
+        }).catch(err => {
+          toast(err?.data?.message, 'error')
+          reject(err?.response?.data?.message)
+          setLoading(false)
+        })
+    })
+  }
+
+  const verifySignUpOTP = (otp, username) => {
+    setLoading(true)
+    return new Promise((resolve, reject) => { 
+      ApiClient.post('/rider/verifySignUpOTP',{username, otp})
+      .then(res => {
+        console.log(res)
+        setLoading(false)
+        resolve(true)
+      }).catch(err => {
+        console.log(err)
+        setLoading(false)
+        reject(false)
+
+      })
+     })
+  }
+
+
   return {
     username,
     setUsername,
@@ -163,7 +201,9 @@ const useSignUpApi = () => {
     height,
     signUpData,
     setSignUpData,
-    registerUser
+    registerUser,
+    verifySignUpOTP,
+    completeSignUp
   }
 }
 

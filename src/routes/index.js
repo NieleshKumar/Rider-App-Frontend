@@ -208,6 +208,9 @@ function NoDrawer() {
       <Stack.Screen name="LiveOrderReport" component={LiveOrderReport} />
       <Stack.Screen name="CustomNotifications" component={CustomNotifications} />
       <Stack.Screen name="ChangePassword" component={ChangePassword} />
+      <Stack.Screen name="SignUp2" component={SignUp2} />
+      <Stack.Screen name="SignUp3" component={SignUp3} />
+      <Stack.Screen name="OtpVerify" component={OtpVerify} />
     </Stack.Navigator>
   )
 }

@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import {
   View,
   TouchableOpacity,
@@ -21,6 +21,7 @@ import { toast } from '../../utilities/commonUtilities'
 import { usernameRegex } from '../../utilities/constants'
 import images from '../../utilities/images'
 import { Icon } from 'react-native-elements'
+import AccountOTP from '../Account/AccountOTP'
 
 export default function SignUp() {
   const navigation = useNavigation()
@@ -31,10 +32,14 @@ export default function SignUp() {
     showPassword,
     setShowPassword,
     loading,
-    height
+    height,
+    registerUser,
+    verifySignUpOTP
   } = useSignUpApi()
 
   const {signUpData, setSignUpData} = useContext(AuthContext)
+
+  const [showOTP, setShowOTP] = useState(false)
 
   const {
     name,
@@ -75,25 +80,53 @@ export default function SignUp() {
   };
 
 
+  const verifyOtp = (otp) => {
+    verifySignUpOTP(otp, username).then(res => {
+      if (res) {
+        handleVerifySuccess()
+      } else {
+        toast("Failed to authenticate.",'error')
+        // ToastAndroid.show("Failed to authenticate.", ToastAndroid.SHORT)
+      }
+    }).catch(err => {
+      toast("OTP verification failed", 'error')
+    })
+  }
+
+  const handleVerifySuccess = () => {
+    toast("Account created successfully")
+    navigation.navigate('Login')
+  }
 
 
   const handleNext = () => {
     let vals = [name, username, phoneNumber, password, confirmPassword]
 
-    if(!usernameRegex.test(username)){
+    if (!usernameRegex.test(username)) {
       validateUsername(username)
       return
-  }
+    }
 
-    if(vals.includes('') || vals.includes(null)) {
+    if (vals.includes('') || vals.includes(null)) {
       toast('Please fill all the required fields', 'error')
       return
     }
-    if(confirmPassword !== password) {
+    if (confirmPassword !== password) {
       toast('Passwords do not match', 'error')
       return
     }
-     navigation.navigate('SignUp2')
+    registerUser(signUpData).then((value) => {
+      if (value) {
+        toast("Please enter OTP sent to Mobile Number")
+        setShowOTP(true)
+
+      } else {
+        toast("Failed !! Please try later")
+      }
+    }).catch((err) => {
+
+      toast(err ?? "Something went wrong !!")
+    })
   }
 
   return (
@@ -103,6 +136,14 @@ export default function SignUp() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ minHeight: height * 1, paddingBottom: 50, backgroundColor: 'white' }}
         style={styles.container}>
+          {
+        showOTP ? <AccountOTP
+          loading={loading}
+          setVisible={setShowOTP}
+          visible={showOTP}
+          onVerify={verifyOtp}
+        /> : null
+      }
         <Image
           source={images.RiderLogin}
           style={[styles.image]}
@@ -221,7 +262,7 @@ export default function SignUp() {
             style={[styles.btn, loading ? styles.pt5 : styles.pt15]}
             onPress={handleNext}>
             <TextDefault H4 bold textColor={colors.white}>
-              {loading ? <Spinner size="small" /> : "Next"}
+              {loading ? <Spinner size="small" /> : "Register"}
             </TextDefault>
           </TouchableOpacity>
         </View>

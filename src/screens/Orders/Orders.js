@@ -50,7 +50,9 @@ const Orders = ({ navigation }) => {
 } = useprofileContext()
 const {refreshRiderData} = useLoginApi()
 
-
+  if (userData?.newUser) {
+    navigation.replace('SignUp2')
+  }
 
   const [orders, setOrders] = useState([])
   const {ongoingOrders} = useOrder()

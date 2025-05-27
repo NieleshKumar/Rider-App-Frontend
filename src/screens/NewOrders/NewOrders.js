@@ -67,6 +67,10 @@ const NewOrders = ({ navigation }) => {
 } = useprofileContext()
   const [cancelledOrderId, setCancelledOrderId] = useState(null)
 
+  if (userData?.newUser) {
+    navigation.replace('SignUp2')
+  }
+
   useFocusEffect(() => {
     setActive('NewOrders')
   })
