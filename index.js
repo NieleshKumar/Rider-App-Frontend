@@ -15,7 +15,7 @@ import ReactNativeBlobUtil from 'react-native-blob-util';
 import axios from 'axios';
 
 
-messaging().getToken().then(token => console.log(token))
+// messaging().getToken().then(token => console.log(token))
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
     try {

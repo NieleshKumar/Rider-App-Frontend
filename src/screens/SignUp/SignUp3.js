@@ -51,7 +51,8 @@ export default function SignUp3() {
 
     bankAccountNo,
     ifscCode,
-    passBookImage
+    passBookImage,
+    bankingName=""
   } = signUpData
 
 
@@ -160,6 +161,14 @@ export default function SignUp3() {
           
          
 
+          <TextLabel label={"Bank Account Name."} />
+          <TextInput
+            style={[styles.textInput, usernameError && styles.errorInput]}
+            placeholder="Bank Account Name."
+            // keyboardType='number-pad'
+            value={bankingName}
+            onChangeText={text => handleChange('bankingName', text)}
+          />
           <TextLabel label={"Bank Account No."} />
           <TextInput
             style={[styles.textInput, usernameError && styles.errorInput]}

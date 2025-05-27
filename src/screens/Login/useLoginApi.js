@@ -16,8 +16,8 @@ import { toast } from '../../utilities/commonUtilities'
 
 const useLoginApi = () => {
   const navigation = useNavigation()
-  const [username, setUsername] = useState('rider1')
-  const [password, setPassword] = useState('rider1')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(true)
   const [usernameError, setUsernameError] = useState(false)
   const [passwordError, setPasswordError] = useState(false)

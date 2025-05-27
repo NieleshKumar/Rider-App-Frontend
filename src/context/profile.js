@@ -66,6 +66,34 @@ export const ProfileProvider = ({ children }) => {
          })
       }
 
+      const verifyAccountOTP = (otp) => {
+        setLoading(true)
+        return new Promise((resolve, reject) => { 
+          ApiClient.post('/rider/verifyProfileOTP',{riderId: userData?._id, otp})
+          .then(res => {
+            setLoading(false)
+            resolve(true)
+          }).catch(err => {
+            setLoading(false)
+            reject(false)
+    
+          })
+         })
+      }
+      const requestProfileOTP = () => {
+        setLoading(true)
+        return new Promise((resolve, reject) => {
+          ApiClient.post('/rider/requestProfileOtp', {riderId: userData?._id})
+          .then(res => {
+            setLoading(false)
+            resolve(true)
+          }).catch(err => {
+            setLoading(false)
+            reject(false)
+          })
+         })
+      }
+
     return (
         <profileContext.Provider value={{
             editedData,
@@ -86,7 +114,9 @@ export const ProfileProvider = ({ children }) => {
             showBlockedInfo,
             setShowBlockedInfo,
             walletHistory, 
-            setWalletHistory
+            setWalletHistory,
+            verifyAccountOTP,
+            requestProfileOTP
         }}>
           {children}
         </profileContext.Provider>

@@ -18,6 +18,7 @@ import { useNavigation } from '@react-navigation/native'
 import images from '../../utilities/images'
 import { getbase64Image } from '../../utilities/utils'
 import { OTP_REQUIRED_FIELDS } from '../../utilities/constants'
+import { toast } from '../../utilities/commonUtilities'
 
 
 const { height, width } = Dimensions.get('screen')
@@ -32,8 +33,11 @@ const Account = () => {
     userEdited,
     bankInfoUpdated,
     setBankInfoUpdated,
-    updateUserInfo
+    updateUserInfo,
+    verifyAccountOTP,
+    requestProfileOTP
   } = useContext(profileContext)
+
   const { } = useAccountApi()
   const [showPassword, setShowPassword] = useState(false)
   const [biometricType, setBiometricType] = useState(null);
@@ -101,40 +105,49 @@ const Account = () => {
   };
 
   const verifyOtp = (otp) => {
-    verifyAccountOTP().then(res => {
+    verifyAccountOTP(otp).then(res => {
       if (res) {
         handleVerifySuccess()
       } else {
-        ToastAndroid.show("Failed to authenticate.", ToastAndroid.SHORT)
+        toast("Failed to authenticate.",'error')
+        // ToastAndroid.show("Failed to authenticate.", ToastAndroid.SHORT)
       }
     })
   }
 
   const handleVerifySuccess = () => {
     updateUserInfo().then(res => {
-      ToastAndroid.show("User info updated", ToastAndroid.SHORT)
+      toast("User info updated", 'success')
+      setShowOTP(false)
     }).catch(err => {
       console.log(err)
-      ToastAndroid.show("Failed to update. Please try later", ToastAndroid.SHORT)
+      toast("Failed to update. Please try later", 'error')
+      setShowOTP(false)
     })
   }
 
   const handleSave = () => {
-    if(password !== confirmPassword){
-      Alert.alert("Password and confirm Password do not match!!")
-      return
-    }
+    // if(password !== confirmPassword){
+    //   Alert.alert("Password and confirm Password do not match!!")
+    //   return
+    // }
     if (!bankInfoUpdated && biometricExists) {
       authenticate().then(res => {
         if (res) {
           handleVerifySuccess()
         } else {
-          ToastAndroid.show("Failed to authenticate.", ToastAndroid.SHORT)
+          toast("Failed to authenticate.", 'error')
+          // ToastAndroid.show("Failed to authenticate.", ToastAndroid.SHORT)
         }
       })
 
     } else {
-      setShowOTP(true)
+      requestProfileOTP().then(res => {
+
+        setShowOTP(true)
+    }).catch(res => {
+        toast("Failed to send OTP", 'error')
+    })
     }
   }
 
@@ -164,7 +177,7 @@ const Account = () => {
           //   handleChange('image')(result.assets[0].uri)
           handleChange(key,image?.data)
         } else {
-          alert('You did not select any image.');
+          toast('You did not select any image.', 'info');
         }
       });
 
@@ -173,13 +186,6 @@ const Account = () => {
     }
 
   };
-
-  const onVerify = (verified) => {
-    if (verified) {
-
-    }
-    setShowOTP(false)
-  }
 
  
 
@@ -193,7 +199,7 @@ const Account = () => {
           loading={loading}
           setVisible={setShowOTP}
           visible={showOTP}
-          onVerify={onVerify}
+          onVerify={verifyOtp}
         /> : null
       }
       {userEdited ? <FAB
@@ -261,70 +267,7 @@ const Account = () => {
               {usernameError}
             </TextDefault>
           ) : null}
-          <TextLabel label={"password"} />
-          <View style={styles.passwordField}>
-
-            <TextInput
-              secureTextEntry={showPassword}
-              placeholder="Password"
-              style={[
-                styles.textInput,
-                styles.passwordInput,
-                passwordError && styles.errorInput
-              ]}
-              value={password}
-              onChangeText={text => handleChange("password", text)}
-            />
-            <Icon
-              onPress={() => setShowPassword(!showPassword)}
-              name={showPassword ? 'eye' : 'eye-slash'}
-              type='font-awesome'
-              size={24}
-              style={styles.eyeBtn}
-            />
-          </View>
-          {passwordError ? (
-            <View>
-              <TextDefault
-                style={styles.error}
-                bold
-                textColor={colors.textErrorColor}>
-                {passwordError}
-              </TextDefault>
-            </View>
-          ) : null}
-          <TextLabel label={"Confirm password"} />
-          <View style={styles.passwordField}>
-
-            <TextInput
-              secureTextEntry={showPassword}
-              placeholder="Confirm Password"
-              style={[
-                styles.textInput,
-                styles.passwordInput,
-                passwordError && styles.errorInput
-              ]}
-              value={confirmPassword}
-              onChangeText={text => handleChange("confirmPassword", text)}
-            />
-            <Icon
-              onPress={() => setShowPassword(!showPassword)}
-              name={showPassword ? 'eye' : 'eye-slash'}
-              type='font-awesome'
-              size={24}
-              style={styles.eyeBtn}
-            />
-          </View>
-          {passwordError ? (
-            <View>
-              <TextDefault
-                style={styles.error}
-                bold
-                textColor={colors.textErrorColor}>
-                {passwordError}
-              </TextDefault>
-            </View>
-          ) : null}
+         
 
 
 
@@ -370,7 +313,7 @@ const Account = () => {
             containerStyle={{
               // height: height * 0.2,
             }}
-            source={aadharImage?.length ? { uri : getbase64Image(aadharImage) } : images.uploadImage}
+            source={aadharImage?.base64?.length ? { uri : getbase64Image(aadharImage?.base64) } : images.uploadImage}
             style={{
               // backgroundColor: 'red',
               height: scale(200),
@@ -387,7 +330,7 @@ const Account = () => {
             // source={
             //     data?.image?.length ? { uri : data?.image } : placeHolderImage
             // }
-            source={licenseImage?.length ? { uri : getbase64Image(licenseImage) } : images.uploadImage}
+            source={licenseImage?.base64?.length ? { uri : getbase64Image(licenseImage?.base64) } : images.uploadImage}
             containerStyle={{
               // height: height * 0.2,
             }}
@@ -402,7 +345,7 @@ const Account = () => {
           />
         
 
-          <TextLabel label={"Bank Account No."} />
+          <TextLabel label={"Bank Account Name."} />
           <View style={styles.passwordField}>
           <TextInput
             style={[styles.textInput]}
@@ -445,7 +388,7 @@ const Account = () => {
             // source={
             //     data?.image?.length ? { uri : data?.image } : placeHolderImage
             // }
-            source={passBookImage?.length ? { uri : getbase64Image(passBookImage) } : images.uploadImage}
+            source={passBookImage?.base64?.length ? { uri : getbase64Image(passBookImage?.base64) } : images.uploadImage}
             containerStyle={{
               // height: height * 0.2,
             }}

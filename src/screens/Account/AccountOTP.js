@@ -6,6 +6,7 @@ import { scale } from '../../utilities/scaling'
 import OTPTextInput from 'react-native-otp-textinput'
 import colors from '../../utilities/colors'
 import { alignment } from '../../utilities/alignment'
+import Spinner from '../../components/Spinner/Spinner'
 
 const {width, height} = Dimensions.get('screen')
 
