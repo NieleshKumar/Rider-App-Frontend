@@ -12,7 +12,7 @@ import * as Font from 'expo-font'
 import { ApolloProvider } from '@apollo/client'
 import FlashMessage from 'react-native-flash-message'
 import * as Location from 'expo-location'
-import * as SplashScreen from 'expo-splash-screen'
+// import * as SplashScreen from 'expo-splash-screen'
 import AppContainer from './src/routes/index'
 // import i18n from './i18n'
 import colors from './src/utilities/colors'
@@ -63,10 +63,10 @@ export default function App() {
     setUserData(userStored)
     if (userStored?.authToken) setToken(userStored?.authToken)
     setAppIsReady(true)
-    await SplashScreen.hideAsync()
+    // await SplashScreen.hideAsync()
   }
   const initialiseApp = async () => {
-    await SplashScreen.preventAutoHideAsync()
+    // await SplashScreen.preventAutoHideAsync()
     await i18n.initAsync()
     await Font.loadAsync({
       MuseoSans300: fonts.MuseoSans300,
@@ -158,7 +158,7 @@ export default function App() {
       console.log('Logout Error: ', e)
     }
     setAppIsReady(true)
-    await SplashScreen.hideAsync()
+    // await SplashScreen.hideAsync()
   }
 
   if (isUpdating) {
