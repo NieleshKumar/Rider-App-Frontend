@@ -13,7 +13,7 @@ import Spinner from '../../components/Spinner/Spinner'
 
 const {width, height} = Dimensions.get('screen')
 
-const OrderOtp = ({onVerify = () => {}, onClose = () => {}}) => {
+const OrderOtp = ({onVerify = () => {}, onClose = () => {}, orderId=null}) => {
 
     const {
         updatingOrderStatus,
@@ -37,9 +37,8 @@ const OrderOtp = ({onVerify = () => {}, onClose = () => {}}) => {
     const [otpError, setOtpError] = useState(false)
 
     const handleVerifyDeliveryOtp = () => {
-        const orderId = ongoingOrders?.[currentLiveOrderIndex]?.details?.orderData?._id
+        // const orderId = ongoingOrders?.[currentLiveOrderIndex]?.details?.orderData?._id
         setUpdatingOrderStatus(true)
-       
         if(orderId){
             verifyOrderOtp(orderId,otp).then(res => {
                 setUpdatingOrderStatus(false)
@@ -54,6 +53,11 @@ const OrderOtp = ({onVerify = () => {}, onClose = () => {}}) => {
                 toast("Error verifying OTP", "error")
                 console.log(err)
             })
+        }else{
+            toast("Error verifying OTP", "error")
+            setUpdatingOrderStatus(false)
+            setOtpError(true)
+    
         }
     }
 
@@ -122,7 +126,7 @@ const OrderOtp = ({onVerify = () => {}, onClose = () => {}}) => {
                         marginBottom: scale(20)
                     }}
                 />
-                {otpError ?  <TextDefault center H4 textColor={colors.nonveg}>OTP incorrect</TextDefault> : null}
+                {otpError ?  <TextDefault center H4 textColor={colors.nonveg}>OTP error</TextDefault> : null}
                 <TouchableOpacity
                     activeOpacity={0.8}
                     onPress={handleVerifyDeliveryOtp}

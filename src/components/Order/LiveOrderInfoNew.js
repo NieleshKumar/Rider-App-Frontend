@@ -194,7 +194,9 @@ const LiveOrderInfoNew = () => {
             borderTopRightRadius: scale(25),
             borderTopLeftRadius: scale(25),
         }}>
-            <OrderOtp onVerify={otpVerified} onClose={() => {
+            <OrderOtp onVerify={otpVerified} 
+            orderId={orderData?._id}
+            onClose={() => {
                 setDisplayVerifyOtp(false)
                 setSliderState(false)}}/>
             <ScrollView style={{ flex: 1,  marginBottom: scale(120) }}>
