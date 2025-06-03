@@ -19,9 +19,12 @@ import { scale } from '../../../utilities/scaling';
 import { Button, Dialog, Icon } from 'react-native-elements';
 import TextDefault from '../../../components/Text/TextDefault/TextDefault';
 import useApiClient from '../../../utilities/ApiConstants';
-import SystemSetting from 'react-native-system-setting'
+// import SystemSetting from 'react-native-system-setting'
+import { VolumeManager } from 'react-native-volume-manager';
 import { Audio } from 'expo-av'
 import sounds from '../../../utilities/sounds';
+
+VolumeManager.showNativeVolumeUI({ enabled: true });
 
 const fontColor = { color: 'white' }
 
@@ -246,9 +249,9 @@ const IncomingOrder = () => {
         const { sound } = await Audio.Sound.createAsync(
           sounds.incoming_order
         )
-        const sysVolume = await SystemSetting.getVolume();
+        const sysVolume = (await VolumeManager.getVolume()).volume
         setSystemVolume(sysVolume)
-        SystemSetting.setVolume(1.0)
+        await VolumeManager.setVolume(1.0);
 
         await sound.setIsLoopingAsync(true)
         await Audio.setAudioModeAsync({
@@ -265,16 +268,18 @@ const IncomingOrder = () => {
       }
       const stopSound = async () => {
         if(systemVolume !== null){
-            SystemSetting.setVolume(systemVolume)
+            await VolumeManager.setVolume(systemVolume);
+
         }
         await sound?.unloadAsync()
+        return
       }
 
 
-    useEffect(() => {
+      useEffect(() => {
         if (systemVolume === null) {
-            SystemSetting.getVolume().then(res => {
-                setSystemVolume(res)
+            VolumeManager.getVolume().then(res => {
+                setSystemVolume(res.volume)
             }
             )
         }
