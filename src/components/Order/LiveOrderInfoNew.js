@@ -431,7 +431,19 @@ const LiveOrderInfoNew = () => {
                     sliderStyle={{
                         width: Dimensions.get('screen').width * 0.95,
                         borderRadius: scale(50),
-                        paddingHorizontal: scale(20)
+                        paddingHorizontal: scale(20),
+                        position: 'absolute',
+                        bottom: scale(20),
+                        alignSelf: 'center',
+                        shadowColor: 'gray',
+                        shadowOffset: {
+                          width: 0,
+                          height: 7
+                        },
+                        shadowOpacity: 0.43,
+                        shadowRadius: 9.51,
+                        elevation: 15,
+                        // backgroundColor: colors.buttonBackground
                     }}
                     loading={updatingOrderStatus}
                     onSlideConfirmed={handleSlideConfirm}
