@@ -115,7 +115,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
         id: 'important',
         name: 'Important Notifications',
         importance: AndroidImportance.HIGH,
-        sound: 'incoming_order'
+        // sound: 'incoming_order'
     });
     notifee.displayNotification({
       title: data?.title ?? data?.info?.title ?? data?.data?.title ?? NOTIFICATION_CONSTANTS.title,
@@ -123,10 +123,12 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
       data: data?.info ?? data,
       android: {
         channelId,
-        sound: 'incoming_order',
-        loopSound: true,
+        // sound: 'incoming_order',
+        // loopSound: true,
       // Remote image
       // largeIcon: require('../assets/images/hot_delivery.png'),
+      importance: AndroidImportance.HIGH,
+        category: AndroidCategory.CALL,
       smallIcon: 'ic_launcher',
       // circularLargeIcon: require('../assets/images/hot_delivery.png'),
       // style:{ 
