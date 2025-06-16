@@ -290,7 +290,7 @@ function AppContainer() {
     setDataAssigned(storedDataAssigned)
     let storedUserData = await AsyncStorage.getItem('dataProfile')
     if(!storedUserData?.length) return
-    let tempUser = JSON.stringify(storedUserData)
+    let tempUser = JSON.parse(storedUserData)
     tempUser['chats'] = tempUser?.chats?.map(order =>
       order?._id === incomingData?.orderId ? { ...order, status: incomingData?.status } : order
     );
